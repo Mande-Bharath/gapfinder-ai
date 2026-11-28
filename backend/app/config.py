@@ -1,4 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
+import os
 
 class Settings(BaseSettings):
     app_name: str = 'GapFinder AI'
@@ -11,3 +12,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
 settings = Settings()
+
+if os.getenv('RAILWAY_ENVIRONMENT') and (
+    settings.secret_key == 'change-me-in-production' or len(settings.secret_key) < 32
+):
+    raise RuntimeError('Set SECRET_KEY to a unique random value of at least 32 characters in Railway.')

@@ -50,10 +50,13 @@ Set `DATABASE_URL=postgresql+psycopg://gapfinder:gapfinder@localhost:5432/gapfin
 - Email: `demo@gapfinder.ai`
 - Password: `GapFinderDemo!2026`
 
-Change the demo password by setting `DEMO_STUDENT_PASSWORD` before seeding. Never commit production credentials.
+The local demo seed creates this account unless `DEMO_STUDENT_PASSWORD` is set. On Railway, demo seeding is disabled by default; set a unique `DEMO_STUDENT_PASSWORD` only if you explicitly want a recruiter demo account. Never use the documented local demo password in production.
 
 ## Gemini
-Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-2.0-flash`. Without a key, grounded deterministic fallbacks run and no Gemini calls are simulated as successful.
+Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-3.8-flash`. Without a key, grounded deterministic fallbacks run and no Gemini calls are simulated as successful.
+
+## Railway deployment
+The GitHub repository is configured for Railway's Docker builder. Add a PostgreSQL service, connect the app's `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, and add a unique `SECRET_KEY` of at least 32 characters. Add `GEMINI_API_KEY` through Railway's Variables page; do not commit or paste secrets into source files. Attach a persistent volume at `/app/uploads` to keep uploaded documents across deploys. Railway provides `PORT` automatically.
 
 ## Tests
 ```bash
