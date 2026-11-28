@@ -8,7 +8,7 @@ Base.metadata.create_all(engine)
 db=SessionLocal()
 demo=db.scalar(select(User).where(User.email=='demo@gapfinder.ai'))
 pw=os.getenv('DEMO_STUDENT_PASSWORD')
-if os.getenv('RAILWAY_ENVIRONMENT'):
+if os.getenv('RAILWAY_ENVIRONMENT') or os.getenv('RENDER'):
     if pw:
         if demo:
             demo.password_hash=hash_password(pw)

@@ -55,6 +55,26 @@ The local demo seed creates this account unless `DEMO_STUDENT_PASSWORD` is set. 
 ## Gemini
 Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-3.8-flash`. Without a key, grounded deterministic fallbacks run and no Gemini calls are simulated as successful.
 
+## Deploy with Vercel + Render
+
+The frontend is deployed on Vercel and the API on Render. Push this repository to GitHub first, then import it into both services.
+
+### Render API
+1. In Render, create a **Web Service** from the GitHub repository. Set the root directory to `backend`, runtime to **Python**, build command to `pip install -r requirements.txt`, and start command to `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
+2. Create a Render PostgreSQL database and set the service's `DATABASE_URL` to its **Internal Database URL**.
+3. Set `SECRET_KEY` to a unique random value of at least 32 characters. Optionally set `GEMINI_API_KEY`.
+4. After Vercel is deployed, set `CORS_ORIGINS` to the Vercel origin, for example `https://your-app.vercel.app` (no trailing slash).
+5. Add a persistent disk mounted at `/opt/render/project/src/backend/uploads` if your Render plan supports disks. Uploaded files on an ephemeral filesystem may be lost when the service restarts or deploys.
+6. Deploy and verify `https://your-render-service.onrender.com/api/v1/health`.
+
+### Vercel frontend
+1. Import the same GitHub repository as a Vercel project and set **Root Directory** to `frontend`.
+2. Use `npm run build` as the build command and `dist` as the output directory.
+3. Add the environment variable `VITE_API_URL` with the full API prefix, for example `https://your-render-service.onrender.com/api/v1`.
+4. Deploy. The included `frontend/vercel.json` routes client-side React pages back to `index.html`.
+
+After changing either service's environment variables, redeploy it. Keep secrets in the hosting provider's environment settings, not in Git.
+
 ## Railway deployment
 The GitHub repository is configured for Railway's Docker builder. Add a PostgreSQL service, connect the app's `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, and add a unique `SECRET_KEY` of at least 32 characters. Add `GEMINI_API_KEY` through Railway's Variables page; do not commit or paste secrets into source files. Attach a persistent volume at `/app/uploads` to keep uploaded documents across deploys. Railway provides `PORT` automatically.
 
