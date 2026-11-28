@@ -59,6 +59,8 @@ Set `GEMINI_API_KEY` and optionally `GEMINI_MODEL=gemini-3.8-flash`. Without a k
 
 The frontend is deployed on Vercel and the API on Render. Push this repository to GitHub first, then import it into both services.
 
+Current deployment: [Vercel frontend](https://gapfinder-ai-lovat.vercel.app) and [Render API health check](https://gapfinder-api-zyvi.onrender.com/api/v1/health). The current Render service uses its default SQLite database and ephemeral filesystem; use managed PostgreSQL and persistent storage before relying on it for durable user data or uploads.
+
 ### Render API
 1. In Render, create a **Web Service** from the GitHub repository. Set the root directory to `backend`, runtime to **Python**, build command to `pip install -r requirements.txt`, and start command to `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 2. Create a Render PostgreSQL database and set the service's `DATABASE_URL` to its **Internal Database URL**.
