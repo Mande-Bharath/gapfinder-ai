@@ -9,7 +9,9 @@ from .models import *
 from .schemas import *
 from .auth import *
 from .gemini import gemini
+from .config import validate_production_settings
 
+validate_production_settings()
 Base.metadata.create_all(engine)
 os.makedirs('uploads',exist_ok=True)
 app=FastAPI(title='GapFinder AI',version='1.0')

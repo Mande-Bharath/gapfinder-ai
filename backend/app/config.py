@@ -13,7 +13,8 @@ class Settings(BaseSettings):
 
 settings = Settings()
 
-if os.getenv('RAILWAY_ENVIRONMENT') and (
-    settings.secret_key == 'change-me-in-production' or len(settings.secret_key) < 32
-):
-    raise RuntimeError('Set SECRET_KEY to a unique random value of at least 32 characters in Railway.')
+def validate_production_settings():
+    if os.getenv('RAILWAY_ENVIRONMENT') and (
+        settings.secret_key == 'change-me-in-production' or len(settings.secret_key) < 32
+    ):
+        raise RuntimeError('Set SECRET_KEY to a unique random value of at least 32 characters in Railway.')
