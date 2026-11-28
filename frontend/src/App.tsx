@@ -2,7 +2,7 @@ import { Routes,Route,Navigate,useNavigate } from 'react-router-dom'
 import { useEffect,useState } from 'react'
 import { LayoutDashboard,Upload,Network,BrainCircuit,BarChart3,CalendarDays,BookOpen,LogOut,UserRound,Menu } from 'lucide-react'
 
-const API=`http://${window.location.hostname}:8000/api/v1`
+const API=(import.meta.env.VITE_API_URL || '/api/v1').replace(/\/$/, '')
 export async function api(path:string,options:RequestInit={}){
   const token=localStorage.getItem('token');
   const res=await fetch(API+path,{...options,headers:{...(options.headers||{}),...(token?{Authorization:`Bearer ${token}`}:{}),...(options.body instanceof FormData?{}:{'Content-Type':'application/json'})}})

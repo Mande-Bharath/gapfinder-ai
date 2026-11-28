@@ -1,5 +1,6 @@
 from fastapi import FastAPI, UploadFile, File, Depends, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 from sqlalchemy import select, func
 import fitz, hashlib, os, re
@@ -226,3 +227,19 @@ def dashboard(user=Depends(get_current_user),db:Session=Depends(get_db)):
 @app.get('/api/v1/analytics/progress')
 def progress(user=Depends(get_current_user),db:Session=Depends(get_db)):
     return [{'date':a.created_at.strftime('%Y-%m-%d'),'score':a.score} for a in db.scalars(select(QuizAttempt).where(QuizAttempt.user_id==user.id).order_by(QuizAttempt.created_at))]
+
+_dist = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'frontend', 'dist'))
+if not os.path.isdir(_dist):
+    _dist = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', 'frontend', 'dist'))
+
+@app.get('/{full_path:path}', include_in_schema=False)
+def spa(full_path: str):
+    if full_path.startswith('api/'):
+        raise HTTPException(404, 'Not Found')
+    candidate = os.path.join(_dist, full_path)
+    if full_path and os.path.isfile(candidate):
+        return FileResponse(candidate)
+    index = os.path.join(_dist, 'index.html')
+    if os.path.isfile(index):
+        return FileResponse(index)
+    raise HTTPException(404, 'Frontend build not found')
