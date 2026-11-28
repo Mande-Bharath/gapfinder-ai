@@ -1,32 +1,13 @@
-# React + TypeScript + Vite
+# GapFinder AI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This Vite + React app is deployed on Vercel from the `frontend` directory.
 
-Currently, two official plugins are available:
+## Production deployment
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Build command: `npm run build`
+- Output directory: `dist`
+- Set `VITE_API_URL` to the backend API base URL ending in `/api/v1`.
+- The current backend is `https://gapfinder-api-zyvi.onrender.com/api/v1`.
+- `vercel.json` rewrites client-side routes to `index.html`.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The API URL is public client configuration, not a secret. Keep API keys and other secrets on the backend only.
